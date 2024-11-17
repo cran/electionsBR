@@ -3,7 +3,7 @@
 #' \code{social_media()} is a function that allows you to download data on the social media handles of candidates participating in federal and municipal elections in Brazil. The function returns a \code{data.frame} where each observation corresponds to a candidate's social media handles (i.e., usernames).
 #'
 #'
-#' @param year Election year (\code{integer}). For this function, only the years 2020 and 2022
+#' @param year Election year (\code{integer}). For this function, only the years 2020, 2022, and 2024
 #' are available.
 #' 
 #'
@@ -32,6 +32,7 @@ social_media <- function(year,
                          temp = TRUE,
                          readme_pdf = FALSE){
   # Input tests
+  uf <- test_uf("all")
   test_encoding(encoding)
   test_year(year)
   
@@ -53,7 +54,7 @@ social_media <- function(year,
   setwd(as.character(year))
   #provisorio
   
-  banco <- juntaDados(uf = "all", encoding, br_archive = FALSE)
+  banco <- juntaDados(uf, encoding, br_archive = FALSE)
   setwd("..")
   if(readme_pdf){
     file.rename(paste0(year ,"/leiame.pdf"), paste0("readme_social_media_", year,".pdf"))

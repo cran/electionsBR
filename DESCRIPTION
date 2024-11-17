@@ -1,15 +1,15 @@
 Package: electionsBR
 Type: Package
 Title: R Functions to Download and Clean Brazilian Electoral Data
-Version: 0.4.0
+Version: 0.5.0
 Authors@R: c(
     person("Denisson", "Silva", , "denissoncsol@gmail.com", c("aut", "cre")),
     person("Fernando", "Meireles", , "fmeireles@ufmg.br", "aut"),
     person("Beatriz", "Costa", ,"bea.s.costa@gmail.com", "ctb")
     )
 Description: Offers a set of functions to easily download and clean 
-    Brazilian electoral data from the Superior Electoral Court website. 
-    Among others, the package retrieves data on local and
+    Brazilian electoral data from the Superior Electoral Court and 'CepespData' websites. 
+    Among other features, the package retrieves data on local and
     federal elections for all positions (city councilor, mayor, state deputy,
     federal deputy, governor, and president) aggregated by
     state, city, and electoral zones. 
@@ -18,16 +18,16 @@ Depends: R (>= 3.1.2)
 Imports: magrittr, dplyr (>= 1.0.0), data.table (>= 1.9.8), haven (>=
         1.0.0), readr, httr, curl
 Encoding: UTF-8
-URL: http://electionsbr.com/
+URL: https://electionsbr.com/novo/
 BugReports: https://github.com/silvadenisson/electionsBR/issues
-RoxygenNote: 7.2.3
+RoxygenNote: 7.3.2
 Suggests: knitr, rmarkdown
 VignetteBuilder: knitr
 NeedsCompilation: no
-Packaged: 2024-02-05 15:53:05 UTC; fmeireles
+Packaged: 2024-11-17 23:15:04 UTC; denis
 Author: Denisson Silva [aut, cre],
   Fernando Meireles [aut],
   Beatriz Costa [ctb]
 Maintainer: Denisson Silva <denissoncsol@gmail.com>
 Repository: CRAN
-Date/Publication: 2024-02-05 16:30:02 UTC
+Date/Publication: 2024-11-17 23:40:02 UTC
