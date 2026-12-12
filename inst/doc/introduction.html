@@ -12,7 +12,7 @@
 
 <meta name="author" content="Fernando Meireles, Denisson Silva, Beatriz Costa" />
 
-<meta name="date" content="2024-11-17" />
+<meta name="date" content="2026-12-12" />
 
 <title>Introduction to the electionsBR package</title>
 
@@ -50,8 +50,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -62,7 +63,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
 { counter-reset: source-line 0; }
@@ -341,7 +342,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <h1 class="title toc-ignore">Introduction to the electionsBR
 package</h1>
 <h4 class="author">Fernando Meireles, Denisson Silva, Beatriz Costa</h4>
-<h4 class="date">2024-11-17</h4>
+<h4 class="date">2026-12-12</h4>
 
 
 
@@ -381,9 +382,10 @@ command:</p>
 <h2>Usage</h2>
 <p>No previous experience with <code>R</code> is required to use the
 <code>electionsBR</code> package. In fact, it only takes two lines of
-code to download, clean, and export Brazilian electoral data in <a href="https://www.stata.com/">Stata</a> and <a href="https://www.ibm.com/spss">SPSS</a> formats. For example, you can
-easily obtain a complete and tidy dataset with candidates’ background
-information for the 2010 Federal election using the following code:</p>
+code to download, clean, and export Brazilian electoral data in <a href="https://www.stata.com/">Stata</a> and <a href="https://www.ibm.com/products/spss">SPSS</a> formats. For example,
+you can easily obtain a complete and tidy dataset with candidates’
+background information for the 2010 Federal election using the following
+code:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;electionsBR&quot;</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>electionsBR<span class="sc">::</span><span class="fu">elections_tse</span>(<span class="at">year =</span> <span class="dv">2010</span>, <span class="at">type =</span> <span class="st">&quot;candidate&quot;</span>, <span class="at">export =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <p>By setting the <code>export</code> argument to <code>TRUE</code> in
@@ -393,7 +395,7 @@ clean the relevant data directly from the TSE website and save it in the
 user where this directory is located) in two different files:</p>
 <ol style="list-style-type: decimal">
 <li><code>electoral_data.dta</code>, to be used with <a href="https://www.stata.com/">Stata</a>;</li>
-<li><code>electoral_data.sav</code>, to be used with <a href="https://www.ibm.com/spss">SPSS</a>.</li>
+<li><code>electoral_data.sav</code>, to be used with <a href="https://www.ibm.com/products/spss">SPSS</a>.</li>
 </ol>
 </div>
 <div id="different-types-of-electoral-data" class="section level2">
@@ -429,15 +431,6 @@ to social media in federal elections.</li>
 for 2014 federal elections, for example, you can use:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># Download electoral results for 2014 federal elections</span></span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="at">year =</span> <span class="dv">2014</span>, <span class="at">type =</span> <span class="st">&quot;vote_mun_zone&quot;</span>)</span></code></pre></div>
-<div id="cepesp-data-integration" class="section level3">
-<h3>CEPESP Data Integration</h3>
-<p>The package also provides an alternative API for downloading data
-from the <a href="https://cepespdata.io/">CEPESP Data</a> project,
-including information on candidates, electoral results, and voters’
-profiles. To download data on candidates in the 2018 presidential
-election, simply use the following code:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_cepesp</span>(<span class="at">year =</span> <span class="dv">2018</span>, <span class="at">type =</span> <span class="st">&quot;candidate&quot;</span>, <span class="at">position =</span> <span class="st">&quot;President&quot;</span>)</span></code></pre></div>
-</div>
 </div>
 <div id="other-functionality" class="section level2">
 <h2>Other functionality</h2>
@@ -445,27 +438,27 @@ election, simply use the following code:</p>
 functionality that may be useful for users. For example, the
 <code>uf_br</code> function returns a <code>character</code> vector with
 a list of state abbreviations:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">uf_br</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">uf_br</span>()</span></code></pre></div>
 <p>To obtain a list of party abbreviations, use:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">parties_br</span>(year)</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">parties_br</span>(year)</span></code></pre></div>
 <p>In recent years, the TSE has made available data on presidential
 elections in separate files (indicated by the <code>BR</code> or
 <code>_BR</code> suffix). To download these files, use the
 <code>br_archive</code> argument as follows:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># Download electoral results for 2014 federal elections</span></span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="at">year =</span> <span class="dv">2014</span>, <span class="at">type =</span> <span class="st">&quot;vote_mun_zone&quot;</span>, <span class="at">br_archive =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># Download electoral results for 2014 federal elections</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="at">year =</span> <span class="dv">2014</span>, <span class="at">type =</span> <span class="st">&quot;vote_mun_zone&quot;</span>, <span class="at">br_archive =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <p>To obtain the TSE’s official README files that describe the variables
 in each type of electoral data, make sure to set <code>readme_pdf</code>
 to <code>TRUE</code>:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># Download candidates&#39; social media information for 2022 elections</span></span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="at">year =</span> <span class="dv">2014</span>, <span class="at">type =</span> <span class="st">&quot;social_media&quot;</span>, <span class="at">readme_pdf =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># Download candidates&#39; social media information for 2022 elections</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="at">year =</span> <span class="dv">2014</span>, <span class="at">type =</span> <span class="st">&quot;social_media&quot;</span>, <span class="at">readme_pdf =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <div id="exporting-brazilian-electoral-data" class="section level3">
 <h3>Exporting Brazilian electoral data</h3>
 <p>Most <code>electionsBR</code>’s functions accept an
 <code>export</code> argument (<code>logical</code>, must be
 <code>TRUE</code> or <code>FALSE</code>; defaults to the latter) that
-controls whether the functions should export the retrieved data to <a href="https://www.stata.com/">Stata</a> and <a href="https://www.ibm.com/spss">SPSS</a> files or not.</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="dv">2010</span>, <span class="at">export =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+controls whether the functions should export the retrieved data to <a href="https://www.stata.com/">Stata</a> and <a href="https://www.ibm.com/products/spss">SPSS</a> files or not.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="dv">2010</span>, <span class="at">export =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 </div>
 <div id="removing-utf-8-special-characters-from-texts" class="section level3">
 <h3>Removing UTF-8 special characters from texts</h3>
@@ -473,11 +466,11 @@ controls whether the functions should export the retrieved data to <a href="http
 encoding (<code>Latin-1</code>) in special characters. To convert
 strings to <code>ASCII</code>, set the <code>ascii</code> argument to
 <code>TRUE</code>.</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="dv">2010</span>, <span class="at">ascii =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="dv">2010</span>, <span class="at">ascii =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <p>Using Mac OS, this option may cause errors (or may retrieve
 incomplete data for the 2016 elections). To avoid these issues, use the
 <code>encoding</code> optional argument as follows:</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="dv">2010</span>, <span class="at">ascii =</span> <span class="cn">TRUE</span>, <span class="at">encoding =</span> <span class="st">&quot;Latin-1&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="dv">2010</span>, <span class="at">ascii =</span> <span class="cn">TRUE</span>, <span class="at">encoding =</span> <span class="st">&quot;Latin-1&quot;</span>)</span></code></pre></div>
 <p><code>encoding</code> may also be set to <code>UTF-8</code> or other
 valid encodings.</p>
 </div>
@@ -486,14 +479,14 @@ valid encodings.</p>
 <p>Sometimes, getting state electoral data, and not for the whole
 country, is what one needs. To achieve this, use the <code>uf</code>
 optional argument (available in most functions):</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="co"># Electoral results for the 2010 federal elections in Sao Paulo (SP)</span></span>
-<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="dv">2010</span>, <span class="at">uf =</span> <span class="st">&quot;SP&quot;</span>)</span>
-<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>http<span class="sc">:</span><span class="er">//</span>www.tse.jus.br<span class="sc">/</span>eleicoes<span class="sc">/</span>estatisticas<span class="sc">/</span>repositorio<span class="sc">-</span>de<span class="sc">-</span>dados<span class="sc">-</span>eleitorais</span>
-<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co"># Electoral results for the 2010 federal elections in Minas Gerais (MS)</span></span>
-<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="dv">2010</span>, <span class="at">uf =</span> <span class="st">&quot;mg&quot;</span>)</span>
-<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a></span>
-<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co"># Electoral results for the 2010 federal elections in RS, SC, and PR</span></span>
-<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="dv">2010</span>, <span class="at">uf =</span> <span class="fu">c</span>(<span class="st">&quot;RS&quot;</span>, <span class="st">&quot;SC&quot;</span>, <span class="st">&quot;PR&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="co"># Electoral results for the 2010 federal elections in Sao Paulo (SP)</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="dv">2010</span>, <span class="at">uf =</span> <span class="st">&quot;SP&quot;</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>http<span class="sc">:</span><span class="er">//</span>www.tse.jus.br<span class="sc">/</span>eleicoes<span class="sc">/</span>estatisticas<span class="sc">/</span>repositorio<span class="sc">-</span>de<span class="sc">-</span>dados<span class="sc">-</span>eleitorais</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co"># Electoral results for the 2010 federal elections in Minas Gerais (MS)</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="dv">2010</span>, <span class="at">uf =</span> <span class="st">&quot;mg&quot;</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co"># Electoral results for the 2010 federal elections in RS, SC, and PR</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">elections_tse</span>(<span class="dv">2010</span>, <span class="at">uf =</span> <span class="fu">c</span>(<span class="st">&quot;RS&quot;</span>, <span class="st">&quot;SC&quot;</span>, <span class="st">&quot;PR&quot;</span>))</span></code></pre></div>
 <p>Notice that the input must be a <code>character</code> vector – with
 case insensitive state abbreviations (MG, Mg, mG, and mg are all equally
 valid inputs).</p>
@@ -545,14 +538,14 @@ issues with the data that users may encounter.</p>
 <div id="how-to-cite" class="section level2">
 <h2>How to cite</h2>
 <p>To cite <code>electionsBR</code> in publications, please use:</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;electionsBR&quot;</span>)</span></code></pre></div>
-<pre><code>## Para citar o pacote &#39;electionsBR&#39; em publicações use:
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;electionsBR&quot;</span>)</span></code></pre></div>
+<pre><code>## To cite package &#39;electionsBR&#39; in publications use:
 ## 
 ##   Meireles, Fernando; Silva, Denisson; Costa, Beatriz. (2016).
 ##   electionsBR: R functions to download and clean Brazilian electoral
 ##   data. URL: http://electionsbr.com/novo/
 ## 
-## Uma entrada BibTeX para usuários(as) de LaTeX é
+## A BibTeX entry for LaTeX users is
 ## 
 ##   @Manual{,
 ##     title = {{electionsBR}: {R} Functions to Download and Clean {B}razilian Electoral Data},
@@ -560,6 +553,7 @@ issues with the data that users may encounter.</p>
 ##     year = {2016},
 ##     url = {http://electionsbr.com/novo/},
 ##     encoding = {UTF-8},
+##     doi = {10.5281/zenodo.15690721},
 ##   }</code></pre>
 </div>
 

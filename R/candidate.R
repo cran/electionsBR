@@ -54,9 +54,9 @@ candidate <- function(year,
   test_br(br_archive)
 
 
-  filenames  <- paste0("/consulta_cand_", year, ".zip")
-  dados <- paste0(file.path(tempdir()), filenames)
-  url <- "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand%s"
+  filenames  <- paste0("consulta_cand_", year, ".zip")
+  dados <- file.path(tempdir(), filenames)
+  url <- "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/%s"
   
   # Downloads the data
   download_unzip(url, dados, filenames, year)

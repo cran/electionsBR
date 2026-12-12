@@ -20,9 +20,9 @@ uf_br <- function() {
 
 #' Returns a vector with the abbreviations of all Brazilian parties
 #'
-#' The character vector includes only parties that ran in elections from 1994 to 2022.
+#' The character vector includes only parties that ran in elections from 1994 to 2026.
 #'
-#' @param year Election year (\code{integer}). For this function, only from 1994 to 2022
+#' @param year Election year (\code{integer}). For this function, only from 1994 to 2026
 #' are available.
 #' 
 #' @export
@@ -131,8 +131,15 @@ parties_br <- function(year) {
                 "PP", "PDT", "PODE", "CIDADANIA", "PT", "PSD", "PSOL", "PC do B", 
                 "PRD", "DC", "PV", "REDE", "PSB", "AGIR", "NOVO", "AVANTE", "PMB", 
                 "PCO", "UP", "MOBILIZA", "PRTB", "PSTU", "PCB")
+    
+  } else if(year == 2026){
+    
+    result <- c("PSD", "PODE", "REPUBLICANOS", "PP", "NOVO", "PL", "PSDB",        
+                "DEMOCRATA", "CIDADANIA", "PSB", "PT", "MDB", "PDT", "PSOL",         
+                "PRD", "UNIAO", "PCDOB", "AGIR", "REDE", "SOLIDARIEDADE", "PV",          
+                "AVANTE", "DC", "PCB", "UP", "MISSAO", "PSTU", "MOBILIZA",     
+                "PCO", "PRTB")
   }
-
 
   return(result)
 }
@@ -141,20 +148,28 @@ parties_br <- function(year) {
 # Reads and rbinds multiple data.frames in the same directory
 #' @import dplyr
 juntaDados <- function(uf, encoding, br_archive){
+  
+  if(uf == "ALL"){
+    uf <- uf[uf != "BRASIL"]
+  } else if(uf == "BR"){
+    br_archive <- TRUE
+  }
 
-   archive <- Sys.glob("*")[grepl(".pdf", Sys.glob("*")) == FALSE] %>%
-      .[grepl(uf, .)] %>%
-      file.info() %>%
-      .[.$size > 200, ] %>%
-      row.names()
+  archive <- Sys.glob("*")[grepl(".pdf", Sys.glob("*")) == FALSE] %>%
+    .[grepl("desktop\\.ini", ., ignore.case = TRUE) == FALSE] %>% 
+    .[grepl(uf, .)] %>%
+    file.info() %>%
+    .[.$size > 200, ] %>%
+    row.names()
+   
    
    if(!br_archive){
      
-     archive <- archive[grepl("BR", archive) == FALSE]
+     archive <- archive[grepl("BRASIL", archive) == FALSE]
      
    } else {
      
-     archive <- archive[grepl("BR\\.|BRASIL", archive) == TRUE]
+     archive <- archive[grepl("BRASIL", archive) == TRUE]
    }
 
  
@@ -177,6 +192,72 @@ juntaDados <- function(uf, encoding, br_archive){
 
 }
 
+juntaDadosAccounts <- function(uf, encoding, br_archive = FALSE, type_finances = "revenues") {
+  
+  prefix <- switch(
+    type_finances,
+    "revenues"            = "^receitas_candidatos_\\d{4}_",
+    "original_donors"     = "^receitas_candidatos_doador_originario_\\d{4}_",
+    "contracted_expenses" = "^despesas_contratadas_candidatos_\\d{4}_",
+    "paid_expenses"       = "^despesas_pagas_candidatos_\\d{4}_"
+  )
+  
+  all_files <- list.files(pattern = "\\.(csv|txt)$", recursive = TRUE, ignore.case = TRUE)
+  
+  # 1. Filtra primeiro pelo tipo de conta (receitas, despesas, etc.)
+  archive <- all_files[grepl(prefix, basename(all_files), ignore.case = TRUE)]
+  
+  # 2. Filtra pela UF (incluindo "." que é o retorno padrão de test_uf("all"))
+  uf_clean <- toupper(trimws(uf))
+  
+  if (length(uf_clean) == 1 && uf_clean %in% c("ALL", ".", "")) {
+    archive <- archive[grepl("_[A-Z]{2}\\.(csv|txt)$", basename(archive), ignore.case = TRUE)]
+  } else if (length(uf_clean) == 1 && uf_clean == "BR") {
+    br_archive <- TRUE
+    archive <- archive[grepl("_BR\\.(csv|txt)$", basename(archive), ignore.case = TRUE)]
+  } else if (length(uf_clean) == 1 && uf_clean == "BRASIL") {
+    br_archive <- TRUE
+    archive <- archive[grepl("_BRASIL\\.(csv|txt)$", basename(archive), ignore.case = TRUE)]
+  } else {
+    uf_pattern <- paste0("_(", paste(uf_clean, collapse = "|"), ")\\.(csv|txt)$")
+    archive <- archive[grepl(uf_pattern, basename(archive), ignore.case = TRUE)]
+  }
+  
+  # 3. Remove o consolidado _BRASIL.csv se br_archive = FALSE
+  if (!br_archive) {
+    archive <- archive[!grepl("_BRASIL\\.(csv|txt)$", basename(archive), ignore.case = TRUE)]
+  }
+  
+  # 4. Filtra arquivos vazios (> 200 bytes)
+  if (length(archive) > 0) {
+    archive <- archive[file.info(archive)$size > 200]
+  }
+  
+  if (length(archive) == 0) {
+    stop(
+      sprintf(
+        "No data files found. Debug -> uf: [%s] | prefix: [%s] | total_csvs: %d",
+        paste(uf_clean, collapse = ","), prefix, length(all_files)
+      ),
+      call. = FALSE
+    )
+  }
+  
+  lapply(archive, function(x) tryCatch(
+    suppressWarnings(readr::read_delim(
+      x,
+      col_names = TRUE,
+      delim = ";",
+      locale = readr::locale(encoding = encoding),
+      col_types = readr::cols(.default = readr::col_character()),
+      progress = FALSE,
+      escape_double = FALSE
+    )),
+    error = function(e) NULL
+  )) %>%
+    data.table::rbindlist(fill = TRUE) %>%
+    dplyr::as_tibble()
+}
 
 # Converts electoral data from Latin-1 to ASCII
 #' @import dplyr
@@ -190,20 +271,20 @@ to_ascii <- function(banco, encoding){
 # Tests election year inputs
 test_year <- function(year){
 
-  if (!is.numeric(year) | length(year) != 1 | !year %in% seq(1998, 2024, 2)) stop("Invalid input. Please, check the documentation and try again.")
+  if (!is.numeric(year) | length(year) != 1 | !year %in% seq(1998, 2026, 2)) stop("Invalid input. Please, check the documentation and try again.")
 }
 
 # Tests election year inputs
 test_year_cand_add_infor <- function(year){
   
-  if (!is.numeric(year) | length(year) != 1 | !year %in% seq(2024, 2024, 2)) stop("Invalid input. Please, check the documentation and try again.")
+  if (!is.numeric(year) | length(year) != 1 | !year %in% seq(2018, 2026, 2)) stop("Invalid input. Please, check the documentation and try again.")
 }
 
 
 # Tests federal election year inputs
 test_fed_year <- function(year){
   
-  if(!is.numeric(year) | length(year) != 1 | !year %in% seq(1998, 2022, 4)) stop("Invalid input. Please, check the documentation and try again.")
+  if(!is.numeric(year) | length(year) != 1 | !year %in% seq(1998, 2026, 4)) stop("Invalid input. Please, check the documentation and try again.")
 }
 
 
@@ -227,7 +308,12 @@ test_type <- function(type){
                                                             "vote_section",
                                                             "voter_profile_by_section",
                                                             "voter_profile",
-                                                            "social_media")) stop("Invalid input. Please, check the documentation and try again.")
+                                                            "social_media",
+                                                            "electoral_violations",
+                                                            "polls",
+                                                            "poll_sponsors",
+                                                            "campaign_finances"
+                                                            )) stop("Invalid input. Please, check the documentation and try again.")
 }
 
 
@@ -255,7 +341,7 @@ test_uf <- function(uf) {
   
   uf <- match.arg(uf, c("AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", 
                         "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN", 
-                        "RO", "RR", "RS", "SC", "SE", "SP", "TO", "ALL"), several.ok = T)
+                        "RO", "RR", "RS", "SC", "SE", "SP", "TO", 'BR', "ALL"), several.ok = T)
   
   if("ALL" %in% uf) return(".")
   else return(paste(uf, collapse = "|"))
@@ -277,19 +363,27 @@ download_unzip <- function(url, dados, filenames, year){
   
   if(!file.exists(dados)){
     
-    sprintf(url, filenames) %>%
-      httr::GET(httr::write_disk(path = dados, overwrite = TRUE),
+  endr <- sprintf(url, filenames) 
+  
+  
+   rep <-   httr::GET(endr,
+                httr::write_disk(path = dados, overwrite = TRUE),
+                httr::add_headers(
+                  "Referer" = "https://dadosabertos.tse.jus.br/",
+                  "Accept"           = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+                  "Accept-Language"  = "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+                  "Connection"       = "keep-alive"
+                ),
                 httr::progress(),
+                httr::config(ssl_verifypeer = FALSE),
                 httr::user_agent(sorteia_user_agent()))
     
-    message("Processing the data...")
-    unzip(dados, exdir = paste0("./", year))
-    
-  } else{
+   httr::stop_for_status(rep)
+  } 
     
     message("Processing the data...")
     unzip(dados, exdir = paste0("./", year))
-  }
+
 }
 
 

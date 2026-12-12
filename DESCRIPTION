@@ -1,7 +1,7 @@
 Package: electionsBR
 Type: Package
 Title: R Functions to Download and Clean Brazilian Electoral Data
-Version: 0.5.0
+Version: 0.6.0
 Authors@R: c(
     person("Denisson", "Silva", , "denissoncsol@gmail.com", c("aut", "cre")),
     person("Fernando", "Meireles", , "fmeireles@ufmg.br", "aut"),
@@ -16,18 +16,19 @@ Description: Offers a set of functions to easily download and clean
 License: GPL (>= 2)
 Depends: R (>= 3.1.2)
 Imports: magrittr, dplyr (>= 1.0.0), data.table (>= 1.9.8), haven (>=
-        1.0.0), readr, httr, curl
+        1.0.0), readr, httr, osfr
 Encoding: UTF-8
 URL: https://electionsbr.com/novo/
 BugReports: https://github.com/silvadenisson/electionsBR/issues
-RoxygenNote: 7.3.2
-Suggests: knitr, rmarkdown
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
 VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2024-11-17 23:15:04 UTC; denis
+Packaged: 2026-12-12 21:24:23 UTC; denisson
 Author: Denisson Silva [aut, cre],
   Fernando Meireles [aut],
   Beatriz Costa [ctb]
 Maintainer: Denisson Silva <denissoncsol@gmail.com>
 Repository: CRAN
-Date/Publication: 2024-11-17 23:40:02 UTC
+Date/Publication: 2026-12-12 21:50:10 UTC

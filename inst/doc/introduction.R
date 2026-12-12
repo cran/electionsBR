@@ -14,9 +14,6 @@
 # df <- elections_tse(year = 2014, type = "vote_mun_zone")
 
 ## ----eval=FALSE---------------------------------------------------------------
-# df <- elections_cepesp(year = 2018, type = "candidate", position = "President")
-
-## ----eval=FALSE---------------------------------------------------------------
 # uf_br()
 
 ## ----eval=FALSE---------------------------------------------------------------
